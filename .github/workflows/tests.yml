@@ -1,6 +1,10 @@
 name: Python Tests
 
 # Events that trigger this workflow
+env:
+  APP_NAME: DevTask Manager
+  APP_ENV: development
+
 on:
   push:
   pull_request:
@@ -32,6 +36,13 @@ jobs:
       # Step 4: Execute automated tests
       - name: Run pytest
         run: python -m pytest -v
+
+      # Step 5: Execute application configuration
+      
+      - name: Display application configuration
+        run: |
+          echo "Application name: $APP_NAME"
+          echo "Application Environment: $APP_ENV"
 
   code-quality:
     name: Run Code Quality Checks
