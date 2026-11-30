@@ -5,9 +5,9 @@ env:
   APP_NAME: DevTask Manager
   APP_ENV: development
 
-on:
-  push:
-  pull_request:
+"on":
+  push: {}
+  pull_request: {}
 
 # Permissions required by this workflow
 permissions:
@@ -41,14 +41,12 @@ jobs:
         run: python -m pytest -v
 
       # Step 5: Execute application configuration
-      
       - name: Display application configuration
         run: |
           echo "Application name: $APP_NAME"
           echo "Application Environment: $APP_ENV"
 
-      # Step 5: TEST TYPE
-
+      # Step 6: Display test type
       - name: Display test type
         run: echo "Test type: $Test_type"
 
@@ -69,12 +67,11 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Run ruff
-        run: python -m ruff check . 
+        run: python -m ruff check .
 
-      - name: Display quality configuration  
+      - name: Display quality configuration
         env:
           ruff_type: lint
-
         run: echo "Ruff type: $ruff_type"
 
   build:
@@ -96,4 +93,4 @@ jobs:
 
       - name: Verify application imports
         run: python -c "from app.task_manager import add_task, complete_task, get_tasks; print('Application imports successfully')"
-        
+
