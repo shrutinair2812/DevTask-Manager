@@ -5,9 +5,9 @@ env:
   APP_NAME: DevTask Manager
   APP_ENV: development
 
-"on":
-  push: {}
-  pull_request: {}
+on:
+  push:
+  pull_request:
 
 # Permissions required by this workflow
 permissions:
@@ -20,6 +20,7 @@ jobs:
 
     env:
       Test_type: unit
+      APP_ENV: Production
 
     steps:
       # Step 1: Download the repository code onto the runner
@@ -49,6 +50,8 @@ jobs:
       # Step 6: Display test type
       - name: Display test type
         run: 'echo "Test type: $Test_type"'
+
+        
 
   code-quality:
     name: Run Code Quality Checks
