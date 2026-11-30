@@ -18,6 +18,9 @@ jobs:
     name: Run Python Tests
     runs-on: ubuntu-latest
 
+    env:
+      test_type: unit
+
     steps:
       # Step 1: Download the repository code onto the runner
       - name: Checkout repository
@@ -44,6 +47,11 @@ jobs:
           echo "Application name: $APP_NAME"
           echo "Application Environment: $APP_ENV"
 
+      # Step 5: TEST TYPE
+
+      - name: Display test type
+        run: echo "Test type: $test_type"
+
   code-quality:
     name: Run Code Quality Checks
     runs-on: ubuntu-latest
@@ -62,6 +70,12 @@ jobs:
 
       - name: Run ruff
         run: python -m ruff check . 
+
+      - name: Display quality configuration  
+        env:
+          ruff_type: lint
+
+        run: echo "Ruff type: $ruff_type"
 
   build:
     name: Build Project
