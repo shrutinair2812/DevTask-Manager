@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      test_type: unit
+      Test_type: unit
 
     steps:
       # Step 1: Download the repository code onto the runner
@@ -50,7 +50,7 @@ jobs:
       # Step 5: TEST TYPE
 
       - name: Display test type
-        run: echo "Test type: $test_type"
+        run: echo "Test type: $Test_type"
 
   code-quality:
     name: Run Code Quality Checks
