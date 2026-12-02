@@ -39,7 +39,19 @@ jobs:
 
       # Step 4: Execute automated tests
       - name: Run pytest
-        run: python -m pytest -v
+        run: |
+         mkdir -p reports
+         python -m pytest -v --junitxml=reports/test-results.xml
+
+      # Step 4a: Uploading the artifacts
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: devtask-test-report
+          path: reports/test-results.xml
+          if-no-files-found: error
+          retention-days: 7
 
       # AND
       - name: Main branch push
