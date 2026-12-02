@@ -60,18 +60,16 @@ jobs:
           echo "Triggered by: ${{github.actor}}"
 
       # Step 8: checking if condition is met
-      - name: check if this is a main branch
-        run: |
-          if github.ref == "refs/heads/main" 
-          echo "This is the main branch"
+      - name: Check if this is a main branch
+        if: github.ref == 'refs/heads/main'
+        run: echo "This is the main branch"
 
 
       # Step 9: Check pull request
       - name: Check if this is a pull request
-        run: |
-          if github.event_name == "pull_request" ; 
-          echo "This is a pull request"
-          
+        if: github.event_name == 'pull_request'
+        run: echo "This is a pull request"
+
 
   code-quality:
     name: Run Code Quality Checks
