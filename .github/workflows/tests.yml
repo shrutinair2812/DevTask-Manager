@@ -100,6 +100,20 @@ jobs:
         if: github.event_name == 'pull_request'
         run: echo "This is a pull request"
 
+      # Step 10: Checking secrets and variables
+      - name: Read repository configuration
+        env:
+          APP_ENV: ${{ vars.APP_ENV }}
+          API_KEY: ${{ secrets.DEMO_API_KEY }}
+        run: |
+          echo "Application environment: $APP_ENV"
+
+          if [ -n "$API_KEY" ]; then
+            echo "API key is configured"
+          else
+            echo "API key is missing"
+          fi
+
 
   code-quality:
     name: Run Code Quality Checks
