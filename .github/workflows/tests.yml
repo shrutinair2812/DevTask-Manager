@@ -51,6 +51,14 @@ jobs:
       - name: Display test type
         run: 'echo "Test type: $Test_type"'
 
+      # Step 7: Display Github information
+      - name: Display Github information
+        run: |
+          echo "Repository: ${{github.repository}}"
+          echo "Branch or ref: ${{github.ref}}"
+          echo "Event: ${{github.event_name}}"
+          echo "Triggered by: ${{github.actor}}"
+
         
 
   code-quality:
