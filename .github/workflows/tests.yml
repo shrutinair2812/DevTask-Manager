@@ -41,6 +41,36 @@ jobs:
       - name: Run pytest
         run: python -m pytest -v
 
+      # AND
+      - name: Main branch push
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: echo "Push to main detected!"
+
+      # OR
+      - name: Push or Pull Request
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: echo "Code activity detected!"
+
+      # NOT
+      - name: Not main branch
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: echo "This is not the main branch!"
+
+      # SUCCESS
+      - name: Success message
+        if: success()
+        run: echo "Previous steps succeeded!"
+
+      # FAILURE
+      - name: Failure message
+        if: failure()
+        run: echo "Something failed!"
+
+      # ALWAYS
+      - name: Execution summary
+        if: always()
+        run: echo "Workflow execution summary."
+
       # Step 5: Execute application configuration
       - name: Display application configuration
         run: |
