@@ -39,7 +39,19 @@ jobs:
 
       # Step 4: Execute automated tests
       - name: Run pytest
-        run: python -m pytest -v
+        run: |
+         mkdir -p reports
+         python -m pytest -v --junitxml=reports/test-results.xml
+
+      # Step 4a: Uploading the artifacts
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: devtask-test-report
+          path: reports/test-results.xml
+          if-no-files-found: error
+          retention-days: 7
 
       # AND
       - name: Main branch push
@@ -99,6 +111,20 @@ jobs:
       - name: Check if this is a pull request
         if: github.event_name == 'pull_request'
         run: echo "This is a pull request"
+
+      # Step 10: Checking secrets and variables
+      - name: Read repository configuration
+        env:
+          APP_ENV: ${{ vars.APP_ENV }}
+          API_KEY: ${{ secrets.DEMO_API_KEY }}
+        run: |
+          echo "Application environment: $APP_ENV"
+
+          if [ -n "$API_KEY" ]; then
+            echo "API key is configured"
+          else
+            echo "API key is missing"
+          fi
 
 
   code-quality:
