@@ -1,7 +1,4 @@
-
 def add_task(tasks, title):
-    """Add a new task to the task list."""
-
     if not title.strip():
         raise ValueError("Task title cannot be empty.")
 
@@ -12,18 +9,14 @@ def add_task(tasks, title):
     }
 
     tasks.append(task)
-
     return task
 
 
 def get_tasks(tasks):
-    """Return all available tasks."""
-
     return tasks
 
-def complete_task(tasks, task_id):
-    """Mark a task as completed."""
 
+def complete_task(tasks, task_id):
     for task in tasks:
         if task["id"] == task_id:
             task["completed"] = True
