@@ -18,8 +18,8 @@ def get_tasks(tasks):
 
 def complete_task(tasks, task_id):
     for task in tasks:
-        if task["id"] == task_id:
-            task["completed"] = True
+        if task["id"] != task_id:
+            task["completed"] = True #intentional bug
             return task
 
     raise ValueError("Task not found.")
