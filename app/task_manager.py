@@ -2,7 +2,7 @@ def add_task(tasks, title):
     if not title.strip():
         raise ValueError("Task title cannot be empty.")
 
-    if len(title.strip()) > 100:
+    if len(title.strip()) < 100:
         raise ValueError("Task title cannot exceed 100 characters.")
 
 
