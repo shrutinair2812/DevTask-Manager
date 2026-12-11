@@ -2,6 +2,10 @@ def add_task(tasks, title):
     if not title.strip():
         raise ValueError("Task title cannot be empty.")
 
+    if len(title.strip()) > 100:
+        raise ValueError("Task title cannot exceed 100 characters.")
+
+
     task = {
         "id": len(tasks) + 1,
         "title": title.strip(),
@@ -13,7 +17,7 @@ def add_task(tasks, title):
 
 
 def get_tasks(tasks):
-    return tasks
+    return [task.copy() for task in tasks]
 
 
 def complete_task(tasks, task_id):
